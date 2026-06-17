@@ -1,0 +1,49 @@
+{
+  "realm": "local-sso",
+  "enabled": true,
+  "displayName": "Local SSO Demo",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "clients": [
+    {
+      "clientId": "local-demo-app",
+      "name": "Local Demo App",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "local-demo-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "localuser",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "localuser@example.com",
+      "firstName": "Local",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Localpass123!",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
